@@ -1,0 +1,47 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8" />
+<title>Reproduction in Animals - Exam</title>
+<style>
+ body { font-family: Arial, sans-serif; margin: 20px; background: #fafafa; }
+ h1 { text-align: center; margin-bottom: 30px; }
+ .question { margin-bottom: 20px; padding: 15px; background: #fff; border: 1px solid #ccc; border-radius: 8px; }
+ button { padding: 10px 20px; margin-top: 20px; }
+ textarea { width: 100%; height: 80px; }
+ .result { font-weight: bold; margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>Reproduction in Animals - Online Test</h1><div class="question">
+<p>1. The process by which new organisms are produced is called:</p>
+<label><input type="radio" name="q1" value="c"> Reproduction</label><br>
+<label><input type="radio" name="q1" value="a"> Respiration</label><br>
+<label><input type="radio" name="q1" value="b"> Digestion</label><br>
+<label><input type="radio" name="q1" value="d"> Circulation</label>
+</div><div class="question">
+<p>2. The male gamete in humans is:</p>
+<label><input type="radio" name="q2" value="b"> Sperm</label><br>
+<label><input type="radio" name="q2" value="a"> Ovum</label><br>
+<label><input type="radio" name="q2" value="c"> Zygote</label><br>
+<label><input type="radio" name="q2" value="d"> Embryo</label>
+</div><div class="question">
+<p>3. Fill in the blank: The union of sperm and ovum forms a ______.</p>
+<input type="text" id="q3" />
+</div><div class="question">
+<p>4. Short Answer: Explain fertilization.</p>
+<textarea id="q4"></textarea>
+</div><button onclick="checkAnswers()">Submit</button>
+
+<div id="result" class="result"></div><script>
+function checkAnswers() {
+ let score = 0;
+ if (document.querySelector('input[name="q1"]:checked')?.value === 'c') score++;
+ if (document.querySelector('input[name="q2"]:checked')?.value === 'b') score++;
+
+ let ans3 = document.getElementById('q3').value.trim().toLowerCase();
+ if (ans3 === 'zygote') score++;
+
+ document.getElementById('result').innerText = `Your Score: ${score}/3 (Q4 is descriptive and not auto-graded)`;
+}
+</script></body>
+</html>
